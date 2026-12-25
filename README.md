@@ -73,6 +73,7 @@ tvdb_crawler.bat web                # 啟動 web 服務
 | Method | Path | 說明 |
 |---|---|---|
 | GET | `/api/health` | 健康檢查 |
+| GET | `/api/version` | 目前執行的版本 |
 | GET | `/api/sources` | 列出已註冊來源與狀態（ready / requires_key / nfo_crawl） |
 | GET | `/api/preview?q=&source=all` | 快速候選（不抓詳細頁） |
 | GET | `/api/metadata?q=&source=all&episodes=none` | 各來源 top-3 候選的完整 canonical JSON，依 fuzzy 分數排名 |
@@ -153,6 +154,18 @@ output/{task_id}/{系列名}/
     ├── season.nfo
     ├── S00E01.nfo  S00E01-thumb.jpg  ...
 ```
+
+## 版本
+
+版本號格式為 `vX.YY.ZZ`：
+
+| 位置 | 什麼時候改 | 例子 |
+|---|---|---|
+| 末 2 碼 | 小更新、錯誤或安全性修正 | `v1.04.02` → `v1.04.03` |
+| 中間 2 碼 | 新增功能 | `v1.04.02` → `v1.05.00` |
+| 第 1 碼 | 大幅調整，可能不相容舊版 | `v1.04.02` → `v2.00.00` |
+
+執行中的版本可在設定頁標題旁或 `GET /api/version` 查看。版本號只定義在 `backend/app/__init__.py`，發版時改這裡並建立同名的 git tag。
 
 ## MCP server（Streamable HTTP）
 

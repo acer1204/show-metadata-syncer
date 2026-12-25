@@ -6,13 +6,13 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .config import settings
-from . import runtime_settings
+from . import __version__, runtime_settings
 from .api import preview, metadata as metadata_api, nfo, tasks, settings as settings_api, sources as sources_api
 
 app = FastAPI(
     title="Show Metadata Syncer",
     description="從 TheTVDB 爬取電視節目元資料，回傳統一 canonical JSON（含圖片 URL），並可產生 Emby/Jellyfin 相容 NFO。",
-    version="2.0.0",
+    version=__version__,
 )
 
 # JSON 回應補 charset=utf-8：PowerShell 5.1 等舊 client 沒看到 charset 會用
@@ -50,6 +50,11 @@ def _load_overrides() -> None:
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
+
+
+@app.get("/api/version")
+def version():
+    return {"name": "show-metadata-syncer", "version": f"v{__version__}"}
 
 
 # ─── MCP server（Streamable HTTP, /mcp）───────────────────────────────
